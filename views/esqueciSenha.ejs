@@ -1,0 +1,18 @@
+<div class="form-container">
+    <h1>Recuperar Acesso</h1>
+
+    <form action="/esqueciSenha" method="POST">
+        <label for="email">Digite o Seu E-mail:</label>
+        <input type="text" name="email" id="email" placeholder="usuario@email.com" required>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <!-- Validação via EJS -->
+    <% if (typeof email !== 'undefined' && email) { %>
+        <% if (email === 'admin@unoeste.com') { %>
+            <div class="mensagem sucesso">Código de recuperação enviado com sucesso!</div>
+        <% } else { %>
+            <div class="mensagem erro">Endereço de e-mail não encontrado no sistema!</div>
+        <% } %>
+    <% } %>
+</div>
